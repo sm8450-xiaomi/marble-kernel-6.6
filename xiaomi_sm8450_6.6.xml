@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <include name="manifests/snippets/kernel-6.6.xml" />
+
+  <!-- Kernel 6.6 (KERNEL.PLATFORM.4.0.r1) -->
+  <project name="sm8450-xiaomi/android_kernel_xiaomi_sm8450-6.6" path="kernel/platform/kernel-6.6/vendor/xiaomi/sm8450-kernel" remote="github" revision="lineage-24.0-6.6" />
+  <project name="sm8450-xiaomi/android_kernel_xiaomi_sm8450-devicetrees-6.6" path="kernel/platform/kernel-6.6/vendor/xiaomi/sm8450-devicetrees" remote="github" revision="lineage-24.0-6.6" />
+  <project name="sm8450-xiaomi/android_kernel_xiaomi_sm8450-modules-6.6" path="kernel/platform/kernel-6.6/vendor/xiaomi/sm8450-modules" remote="github" revision="lineage-24.0-6.6" />
+  <project name="sm8450-xiaomi/android_kernel_xiaomi_sm8450-build-6.6" path="kernel/platform/kernel-6.6/vendor/xiaomi/sm8450-build" remote="github" revision="lineage-24.0-6.6" />
+
+  <!-- Device -->
+  <remove-project optional="true" path="device/xiaomi/sm8450-common" />
+  <project name="sm8450-xiaomi/android_device_xiaomi_sm8450-common" path="device/xiaomi/sm8450-common" remote="github" revision="lineage-24.0-6.6" />
+  <remove-project optional="true" path="device/xiaomi/marble" />
+  <project name="sm8450-xiaomi/android_device_xiaomi_marble" path="device/xiaomi/marble" remote="github" revision="lineage-24.0-6.6" />
+
+  <!-- Vendor -->
+  <remove-project optional="true" path="vendor/xiaomi/sm8450-common" />
+  <project name="sm8450-xiaomi/proprietary_vendor_xiaomi_sm8450-common" path="vendor/xiaomi/sm8450-common" remote="github" revision="lineage-24.0-6.6" />
+  <remove-project optional="true" path="vendor/xiaomi/marble" />
+  <project name="sm8450-xiaomi/proprietary_vendor_xiaomi_marble" path="vendor/xiaomi/marble" remote="github" revision="lineage-24.0-6.6" />
+
+  <!-- Hardware -->
+  <remove-project optional="true" path="hardware/qcom-caf/sm8450-6.6/display/hal" />
+  <project name="sm8450-xiaomi/android_hardware_qcom_display" path="hardware/qcom-caf/sm8450-6.6/display/hal" remote="github" revision="lineage-24.0-caf-sm8450-6.6" />
+  <remove-project optional="true" path="hardware/qcom-caf/sm8450-6.6/audio/primary-hal" />
+  <project name="sm8450-xiaomi/android_hardware_qcom_audio" path="hardware/qcom-caf/sm8450-6.6/audio/primary-hal" remote="github" revision="lineage-24.0-6.6" />
+</manifest>
