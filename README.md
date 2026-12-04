@@ -4,6 +4,11 @@ Manifest local da LineageOS 24.0 com kernel 6.6 para o POCO F5 (marble),
 apontando para os repositórios da organização sm8450-xiaomi
 (base: cupid-development).
 
+Este repositório também é a plataforma de build do kernel: o `BUILD.bazel`
+(Kleaf) junta o kernel `waipio_perf`, os módulos externos e os headers UAPI.
+O manifest o coloca em `kernel/platform/kernel-6.6/vendor/xiaomi/sm8450-build`,
+o caminho que o `TARGET_KERNEL_SOURCE` do sm8450-common espera.
+
 ## Ambiente (Arch Linux)
 
 ```bash
@@ -62,6 +67,10 @@ repo sync -c -j8 --force-sync --no-tags
 
 Os repositórios são privados: antes do sync, rode `gh auth login` e `gh auth setup-git`.
 
+Não declare os mesmos projetos em outros manifests locais. Dependências extras
+(como `hardware/xiaomi`) são baixadas pelo `breakfast` via `lineage.dependencies`.
+O MIUI Camera é opcional e não faz parte deste manifest.
+
 ## Build
 
 ```bash
@@ -70,5 +79,20 @@ breakfast marble
 m bacon
 ```
 
+O `breakfast` sozinho só configura; as imagens saem do `m bacon`. A flag
+Bazel `target_product` do audio-kernel, no `BoardConfigCommon.mk`, precisa
+corresponder ao aparelho (lá ela usa `$(PRODUCT_DEVICE)`).
+
 Entre builds, use `m installclean` em vez de apagar o `out/`: mantém o que não
 mudou e evita recompilar tudo. `ccache -s` mostra a taxa de acerto do cache.
+
+## Validação do device tree
+
+Compila e verifica todas as combinações base/overlay suportadas:
+
+```bash
+python3 kernel/platform/kernel-6.6/vendor/xiaomi/sm8450-devicetrees/tools/validate-waipio.py --out out/sm8450-dt-validation
+```
+
+Confere os bindings usados pelos drivers. Não substitui teste no aparelho
+nem a validação completa com dt-schema.
