@@ -21,6 +21,7 @@ bash setup/arch-manjaro.sh
 
 ```bash
 sudo pacman -S --needed ccache
+mkdir -p ~/.cache/ccache
 ccache -M 50G
 ccache -o compression=true
 ```
