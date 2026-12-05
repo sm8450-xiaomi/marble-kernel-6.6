@@ -69,6 +69,14 @@ repo sync -c -j8 --force-sync --no-tags
 
 Os repositórios são privados: antes do sync, rode `gh auth login` e `gh auth setup-git`.
 
+Antes do sync, instale e ative o Git LFS, senão o `--git-lfs` não baixa os
+binários:
+
+```bash
+sudo pacman -S --needed git-lfs
+git lfs install
+```
+
 Não declare os mesmos projetos em outros manifests locais. Dependências extras
 (como `hardware/xiaomi`) são baixadas pelo `breakfast` via `lineage.dependencies`.
 O MIUI Camera é opcional e não faz parte deste manifest.
