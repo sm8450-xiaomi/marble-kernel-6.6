@@ -25,14 +25,14 @@ ccache -M 50G
 ccache -o compression=true
 ```
 
-Variáveis (bash, no `~/.bashrc`):
+Variáveis (no `~/.bashrc` ou `~/.zshrc`, conforme o seu shell):
 
 ```bash
 export USE_CCACHE=1
 export CCACHE_EXEC=/usr/bin/ccache
 ```
 
-No fish:
+Só no fish (no bash/zsh, `set -x` liga o modo de depuração):
 
 ```fish
 set -Ux USE_CCACHE 1
@@ -42,7 +42,8 @@ set -Ux CCACHE_EXEC /usr/bin/ccache
 ### Swap
 
 Com 32 GB de RAM, algumas etapas (metalava, R8, link) podem estourar a memória.
-Um swapfile de 32 GB evita que o build seja morto pelo OOM:
+Confira com `free -h`; se já houver swap ou zram de uns 32 GB (o CachyOS
+configura zram por padrão), não precisa fazer nada. Caso contrário:
 
 ```bash
 # ext4
